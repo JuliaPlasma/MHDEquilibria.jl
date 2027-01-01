@@ -1,0 +1,5 @@
+# MHDEquilibria
+
+```@docs
+MHDEquilibria
+```

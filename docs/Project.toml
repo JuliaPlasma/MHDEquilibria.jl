@@ -1,0 +1,9 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+MHDEquilibria = "bf7af90c-16ed-47db-b65e-f0e9b6d888d1"
+
+[sources]
+MHDEquilibria = {path = ".."}
+
+[compat]
+Documenter = "1"
