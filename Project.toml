@@ -3,5 +3,23 @@ uuid = "bf7af90c-16ed-47db-b65e-f0e9b6d888d1"
 version = "0.1.0"
 authors = ["Michael Kraus"]
 
+[deps]
+CoordinateMaps = "d803eb95-d892-4155-b173-d5c1246f2c49"
+ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
+FunctionSpacesBase = "6ecdfe92-e656-4c08-bdcf-8bda8ea3b108"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+QuadratureRules = "a08977f5-a20d-4b99-b11f-f5ea535e0575"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+
+[sources]
+CoordinateMaps = {url = "https://github.com/JuliaDEC/CoordinateMaps.jl", rev = "main"}
+FunctionSpacesBase = {url = "https://github.com/JuliaDEC/FunctionSpacesBase.jl", rev = "main"}
+
 [compat]
-julia = "1.12"
+CoordinateMaps = "0.1"
+ForwardDiff = "1"
+FunctionSpacesBase = "0.1"
+LinearAlgebra = "1"
+QuadratureRules = "0.2"
+StaticArrays = "1.9"
+julia = "1.13"

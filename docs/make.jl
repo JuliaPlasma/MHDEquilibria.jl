@@ -16,7 +16,23 @@ makedocs(;
         edit_link = "main",
         assets = String[]
     ),
-    pages = ["Home" => "index.md"]
+    pages = [
+        "Home" => "index.md",
+        "Manual" => [
+            "First example" => "manual/first_example.md",
+            "The problem" => "manual/problem.md",
+            "Folded maps" => "manual/fold.md",
+            "Extending the package" => "manual/extending.md",
+            "Conventions" => "manual/conventions.md"
+        ],
+        "Mathematics" => [
+            "Coordinates and field" => "mathematics/field.md",
+            "Energy, force and second derivative" => "mathematics/energy.md",
+            "The quadrature" => "mathematics/quadrature.md",
+            "The sign of the Jacobian" => "mathematics/jacobian.md"
+        ],
+        "Reference" => "reference.md"
+    ]
 )
 
 deploydocs(;
