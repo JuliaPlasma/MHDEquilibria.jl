@@ -169,10 +169,10 @@ repeat after each part, and the constructor tests it at the quadrature points:
 - the metric of the map is compared at the same angles, in one point of the cross-section.
 
 This is a sample with one tolerance and no proof. In `Float32` it can accept a map with a wrong period if the size of
-the torus is far from 1. This was observed for a major radius of ``10^4`` and more, and for one of ``10^{-4}``. For a
-small torus, choose the unit of length so that the size is near 1. For a large one another unit does not help: a
-variation of the map that is small relative to the torus passes in every unit, such as a wave of ``10^{-5}`` on a major
-radius of 1. `Float64` has a smaller tolerance and detects it.
+the torus is far from 1. This was observed for a major radius of ``10^2`` and more, and for one of ``10^{-4}``. Choose
+the unit of length so that the size is near 1. This does not help for a variation of the map that is small relative to
+the torus: it passes in every unit, such as a wave of ``10^{-5}`` on a major radius of 1. `Float64` has a smaller
+tolerance and detects this wave.
 
 Any divisor of the number of field periods is possible, and `nfp = 1` integrates over the full torus and is never
 refused. The same torus with both choices:

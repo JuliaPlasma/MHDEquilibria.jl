@@ -1,6 +1,8 @@
 # Reference
 
-The names with the prefix `MHDEquilibria.` are public and not exported.
+The names with the prefix `MHDEquilibria.` are not exported. They are public, except `nodes`, `weights`,
+`coefficients` and `nunknowns`: these are public functions of `FunctionSpacesBase` with methods for the types of
+this package.
 
 ## The problem
 
