@@ -1,17 +1,27 @@
 [deps]
 Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+CoordinateMaps = "d803eb95-d892-4155-b173-d5c1246f2c49"
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 ExplicitImports = "7d51a73a-1435-4ff3-83d9-f097790105c7"
+ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
+FunctionSpacesBase = "6ecdfe92-e656-4c08-bdcf-8bda8ea3b108"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 MHDEquilibria = "bf7af90c-16ed-47db-b65e-f0e9b6d888d1"
 SafeTestsets = "1bc83da4-3b8d-516f-aca4-4fe02f6d838f"
+SpectralBases = "8239f8df-6da0-4a28-872f-892a585a41e4"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [sources]
+CoordinateMaps = {url = "https://github.com/JuliaDEC/CoordinateMaps.jl", rev = "main"}
+FunctionSpacesBase = {url = "https://github.com/JuliaDEC/FunctionSpacesBase.jl", rev = "main"}
 MHDEquilibria = {path = ".."}
+SpectralBases = {url = "https://github.com/JuliaDEC/SpectralBases.jl", rev = "main"}
 
 [compat]
 Aqua = "0.8.14"
 Documenter = "1"
 ExplicitImports = "1.15"
 SafeTestsets = "0.1"
+SpectralBases = "0.1"
 Test = "1"
