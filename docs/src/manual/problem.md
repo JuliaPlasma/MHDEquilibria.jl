@@ -48,7 +48,8 @@ run in this orientation: see [Folded maps](fold.md).
 
 The numbers in the map have the number type of the quadrature, as those of the bases do. For a problem in
 `Float32`, write `StraightCylinder(3.0f0)`: the constructor refuses `StraightCylinder(3.0)`. `Cylindrical()` has no
-numbers and fits to every type.
+numbers and fits to every type. A map with numbers in `Float16` is the exception: the constructor cannot tell it from
+a map without numbers and accepts it, and the energy is then only as accurate as these numbers.
 
 ## Fields, bases and spaces
 
@@ -168,8 +169,10 @@ repeat after each part, and the constructor tests it at the quadrature points:
 - the metric of the map is compared at the same angles, in one point of the cross-section.
 
 This is a sample with one tolerance and no proof. In `Float32` it can accept a map with a wrong period if the size of
-the torus is far from 1. This was observed for a major radius of ``10^4`` and more, and for one of ``10^{-4}``. Choose
-the unit of length so that the size is near 1, or use `Float64`.
+the torus is far from 1. This was observed for a major radius of ``10^4`` and more, and for one of ``10^{-4}``. For a
+small torus, choose the unit of length so that the size is near 1. For a large one another unit does not help: a
+variation of the map that is small relative to the torus passes in every unit, such as a wave of ``10^{-5}`` on a major
+radius of 1. `Float64` has a smaller tolerance and detects it.
 
 Any divisor of the number of field periods is possible, and `nfp = 1` integrates over the full torus and is never
 refused. The same torus with both choices:

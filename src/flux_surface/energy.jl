@@ -32,7 +32,8 @@ Throws an `ArgumentError`
 - if the names in `bases` or `spaces` are not those of the fields of the model, or if the first two fields of
   the model are not `X¹` and `X²` with their value and first derivatives;
 - if a basis, a space or the map has another number type than the quadrature. A map without numbers of its own,
-  such as `Cylindrical()`, fits to every type;
+  such as `Cylindrical()`, fits to every type. A map with numbers in `Float16` is not refused, and its precision
+  limits that of the energy;
 - if a profile is not finite at a radial quadrature point;
 - if the values of a basis or the metric of the map do not repeat after one field period of the quadrature, at
   the points where the constructor compares them.

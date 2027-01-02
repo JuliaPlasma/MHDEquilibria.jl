@@ -93,4 +93,4 @@ The constructor tests the two hypotheses by their consequences. It compares the 
 ``\mathbf t_i\cdot\mathbf t_j`` of the map at ``(q^1, q^2) = (1, \frac12)``, both at ``\zeta_b`` and at
 ``\zeta_b + a``. The tolerance is ``\sqrt\varepsilon``, relative to the largest value. This is a test at points and no
 proof. The entries of the metric have different dimensions and one common tolerance, so in `Float32` the test can
-miss a difference for a torus whose size is far from 1.
+miss a difference for a torus whose size is far from 1, and for a variation that is small relative to the torus.
