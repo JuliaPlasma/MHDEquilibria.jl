@@ -46,6 +46,10 @@ in space: `Cylindrical()` for a torus, `StraightCylinder(L)` for a periodic cyli
 frame along a closed curve. The coordinates ``(X^1, X^2, \zeta)`` must be right-handed, and the torus must
 run in this orientation: see [Folded maps](fold.md).
 
+The numbers in the map have the number type of the quadrature, as those of the bases do. For a problem in
+`Float32`, write `StraightCylinder(3.0f0)`: the constructor refuses `StraightCylinder(3.0)`. `Cylindrical()` has no
+numbers and fits to every type.
+
 ## Fields, bases and spaces
 
 `bases` and `spaces` have one entry per field of the model, in any order. [`IdealMHD`](@ref) has the fields
@@ -121,12 +125,15 @@ that sets `χ′` does this between evaluations.
 
 The magnetic permeability is ``\mu_0 = 1``. Lengths have the unit of ``X^1``, ``X^2`` and the map. For a field in
 tesla and a pressure in pascal, divide the field by ``\sqrt{\mu_0}``: give ``\Phi'/\sqrt{\mu_0}`` with ``\Phi'``
-in weber. The energy is then in joule, for lengths in metre.
+in weber. A current in ampere is multiplied by ``\sqrt{\mu_0}``, because ``\nabla\times\mathbf B = \mu_0\mathbf J``
+becomes ``\nabla\times(\mathbf B/\sqrt{\mu_0}) = \sqrt{\mu_0}\,\mathbf J``. The energy is then in joule, for lengths in
+metre.
 
 ## The quadrature
 
 `ToroidalQuadrature(breaks, nρ, nθ, nζ; nfp)` takes `nρ` Gauss–Legendre points in each radial cell, and `nθ` and
 `nζ` points in the angles, with ``\zeta`` on one field period. The breaks are those of the splines.
+They run from 0 to 1 for the energy of the whole plasma; the constructor does not test these two ends.
 
 The number of points is the choice of the caller. The energy density contains ``1/\mathcal J``, so no number of
 points is exact. A start for splines of the degree ``d`` and modes up to ``M`` and ``N`` is
@@ -159,6 +166,10 @@ repeat after each part, and the constructor tests it at the quadrature points:
 
 - each basis is evaluated with one vector of coefficients at ``\zeta`` and at ``\zeta + 2\pi/n_\mathrm{fp}``;
 - the metric of the map is compared at the same angles, in one point of the cross-section.
+
+This is a sample with one tolerance and no proof. In `Float32` it can accept a map with a wrong period if the size of
+the torus is far from 1. This was observed for a major radius of ``10^4`` and more, and for one of ``10^{-4}``. Choose
+the unit of length so that the size is near 1, or use `Float64`.
 
 Any divisor of the number of field periods is possible, and `nfp = 1` integrates over the full torus and is never
 refused. The same torus with both choices:

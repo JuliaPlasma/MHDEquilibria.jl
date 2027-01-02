@@ -6,8 +6,8 @@
 - **A folded or left-handed map has the energy `Inf` and no force.** `hessian_product` throws a `DomainError`
   there. `MHDEquilibria.jacobian_extrema` gives the smallest and the largest `𝒥/ρ` at the quadrature points.
 - **`ToroidalQuadrature`, a product quadrature on one field period.** It has Gauss–Legendre points in each
-  radial cell, midpoints in the angles and the weights of the full torus. The constructor of a problem refuses
-  bases and maps that do not repeat after one field period.
+  radial cell, midpoints in the angles and the weights of the full torus. The constructor of a problem compares
+  the bases and the metric of the map at a few points one field period apart, and refuses those that differ there.
 - **Models and pressure profiles of other packages.** A subtype of `AbstractNestedModel` with methods of
   `MHDEquilibria.fields` and `MHDEquilibria.density` is a model, and a type with a method of
   `MHDEquilibria.pressure` is a pressure profile.

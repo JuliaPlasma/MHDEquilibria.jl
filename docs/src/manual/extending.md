@@ -11,7 +11,8 @@ and a new method is enough for a new component:
 | a map | `at`, `to_cartesian` and `DF` of `CoordinateMaps`; see *Extending the package* there |
 
 A basis for this package takes its points as a tuple of three vectors, ``\rho``, ``\theta`` and ``\zeta``, and its
-operators are tuples of three orders.
+operators are tuples of three orders. A map for this package accepts coordinates in `Float16`: the constructor of a
+problem evaluates `DF` once there, to find the number type of the data of the map.
 
 ## A complete pressure type
 

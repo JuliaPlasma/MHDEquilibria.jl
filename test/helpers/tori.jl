@@ -8,14 +8,16 @@ relative(a, b) = Float64(norm(a - b) / norm(b))
 wave(::Type{T}, n, s) where {T} = T[cos(T(s) * k + T(k)^2 / 7) for k in 1:n]
 
 """
-The coefficients of ``offset + ρ \\sum a_{mn} f_{mn}``. `amplitudes` maps `(m, n * nfp, sine)` to ``a_{mn}``. The
-coefficients of the function ρ are the nodes of the splines.
+The coefficients of ``offset + \\sum a_{mn} r_m f_{mn}`` with ``r_0 = 1`` and ``r_m = ρ`` for ``m > 0``.
+`amplitudes` maps `(m, n * nfp, sine)` to ``a_{mn}``. The coefficients of the function ρ are the nodes of the
+splines.
 """
 function linear(b::SplineFourierBasis{T}, amplitudes; offset = 0) where {T}
     C = zeros(T, nbasis(b))
     for (k, mode) in enumerate(modes(b))
         m, n = mode.k[1], -mode.k[2]
-        C[:, k] = T(get(amplitudes, (m, n, mode.sine), 0)) .* nodes(b.radial)
+        radial = m == 0 ? one.(nodes(b.radial)) : nodes(b.radial)
+        C[:, k] = T(get(amplitudes, (m, n, mode.sine), 0)) .* radial
         (m, n, mode.sine) == (0, 0, false) && (C[:, k] .= offset)
     end
     return C

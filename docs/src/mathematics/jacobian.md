@@ -54,6 +54,10 @@ with the ``\varepsilon`` of the number type of the quadrature. The bound is rela
 dimension of a volume: with an absolute bound, a small torus would be refused. The factor 100 is a choice and no
 result of a theory. For a map that is left-handed everywhere, ``j_- < 0``, and the test refuses it too.
 
+**A `NaN` is the exception.** If a value or a derivative of a field is `NaN` at a quadrature point, the map is not
+refused, whatever ``j_-`` is, and the energy is `NaN` and not `Inf`. A `NaN` in ``\lambda``, for example, does not enter
+``\mathcal J``, so a left-handed map with it still satisfies the inequality.
+
 ## What is not tested
 
 ``\mathcal J > 0`` at finitely many points shows the sign at these points only. Nothing is known between them,

@@ -47,6 +47,16 @@ end
     end
 end
 
+@testset "counts of a small integer type, $S" for S in (Int8, UInt8, Int32)
+    # The product 100 * 64 does not fit into 8 bits.
+    counts = (3, 100, 64)
+    Q = ToroidalQuadrature([0.0, 0.5, 1.0], S.(counts)...; nfp = S(5))
+    reference = ToroidalQuadrature([0.0, 0.5, 1.0], counts...; nfp = 5)
+    @test nodes(Q) == nodes(reference)
+    @test weights(Q) == weights(reference)
+    @test 100 * 64 * sum(weights(Q)) ≈ (2π)^2
+end
+
 @testset "integer breaks" begin
     @test ToroidalQuadrature([0, 1], 2, 4, 4) isa ToroidalQuadrature{Float64}
     @test nodes(ToroidalQuadrature([0, 1], 2, 4, 4)) ==

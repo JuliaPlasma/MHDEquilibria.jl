@@ -78,9 +78,9 @@ weights ``w_i``, the discrete energy is
 W_h(y) = \sum_i w_i\,\ell(q_i; x_i), \qquad q = \mathsf E(c_0 + \mathsf Py),
 ```
 
-where all ``\mathcal J(q_i)`` are positive, and ``W_h = +\infty`` elsewhere. See
-[The sign of the Jacobian](jacobian.md). For [`IdealMHD`](@ref), ``m = 10``. All of the physics is in ``\ell``, and all
-of the discretisation in ``\mathsf E``, ``\mathsf P`` and ``w``.
+where the smallest ``\mathcal J/\rho`` at the points is larger than [the bound](jacobian.md#The-bound), a small positive
+multiple of the largest one, and ``W_h = +\infty`` elsewhere. For [`IdealMHD`](@ref), ``m = 10``. All of the physics
+is in ``\ell``, and all of the discretisation in ``\mathsf E``, ``\mathsf P`` and ``w``.
 
 ## The force is the transpose of the evaluation
 
@@ -90,7 +90,8 @@ of the discretisation in ``\mathsf E``, ``\mathsf P`` and ``w``.
 \nabla W_h = \mathsf P^\top\mathsf E^\top\bar q, \qquad \bar q_i = w_i\,\partial_q\ell(q_i; x_i).
 ```
 
-*Proof.* The set where all ``\mathcal J(q_i)`` are positive is open, and ``\ell`` is differentiable there. The vector
+*Proof.* The set where ``W_h`` is finite is open, because a strict inequality between continuous functions defines it.
+All ``\mathcal J(q_i)`` are positive there, so ``\ell`` is differentiable. The vector
 ``q`` is affine in ``y`` with the matrix ``\mathsf E\mathsf P``. The chain rule gives
 ``\partial W_h/\partial y_j = \sum_i w_i\,\partial_q\ell(q_i)\cdot(\mathsf E\mathsf P)_{ij}``. ``\square``
 
@@ -157,5 +158,8 @@ The integrand has terms of both signs. An equilibrium is a stationary point of t
   ``1000\,\varepsilon``, and the product with that of the force to ``2000\,\varepsilon``, relative to the norms. This
   holds for three maps in `Float32` and `Float64`, and for the cylindrical map in `BigFloat`. The energies of a
   circular torus and of a circular cylinder agree with closed forms in the three number types.
-- *Assumed*: the regularity of the map and of the fields at the axis. The space of the coefficients provides it, and
-  the package does not test it.
+- *Assumed*: the regularity of the map and of the fields at the axis. The space of the coefficients provides
+  that of the map and of ``\lambda``. The caller provides that of the profiles: ``\Phi'`` and ``\chi'`` vanish at the
+  axis like ``\rho``. With ``\Phi' = 1``, the torus of the [first example](../manual/first_example.md) has
+  ``|\mathbf B| = 1/(a^2\rho)``, which is unbounded at the axis. The package tests only that the profiles are finite at
+  the quadrature points, and it accepts this one.

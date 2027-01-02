@@ -7,7 +7,7 @@ between two `breaks`, and the midpoints of `nθ` and `nζ` equal steps in the an
 
 The weights are those of the integral over the **full torus** in
 ``\\mathrm d\\rho\\,\\mathrm d\\theta\\,\\mathrm d\\zeta``. They hold for an integrand that repeats after
-one field period. [`NestedEquilibrium`](@ref) tests this for its bases and its map.
+one field period. [`NestedEquilibrium`](@ref) tests this for its bases and its map at a few points.
 
 [`nodes`](@ref nodes(::ToroidalQuadrature)) gives the points, and
 [`weights`](@ref weights(::ToroidalQuadrature)) one weight per radius. The number type is that of the
@@ -46,6 +46,8 @@ struct ToroidalQuadrature{T <: AbstractFloat}
         T = float(S)
         all(≥(1), (nρ, nθ, nζ, nfp)) || throw(ArgumentError(
             "the numbers of points and of field periods must be positive, not $((nρ, nθ, nζ, nfp))"))
+        # A product of two counts can wrap in a small integer type.
+        nρ, nθ, nζ, nfp = Int(nρ), Int(nθ), Int(nζ), Int(nfp)
         x = convert(Vector{T}, breaks)
         length(x) ≥ 2 && first(x) ≥ 0 && all(isfinite, x) && all(>(0), diff(x)) ||
             throw(ArgumentError("the breaks must be at least two finite, strictly increasing " *

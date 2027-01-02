@@ -65,6 +65,19 @@ end
     @test relative(g₁, g₂) ≤ 2000eps(T)
 end
 
+# The metric of the frame depends on ζ, and that of the cylindrical map does not. The wave of the axis is in
+# the frame for the first problem, and in X¹ for the second one.
+@testset "a map whose metric depends on ζ, $T" for T in (Float32, Float64)
+    _, frame, offset = maps(T)[3]
+    eq, y = shaped(T, frame, offset)
+    wave_in_X¹ = Dict((0, 2, false) => 0.1, (1, 0, false) => 0.5, (1, 2, false) => 0.1,
+        (1, 2, true) => 0.03)
+    other, z = shaped(T, Cylindrical(), 2; x¹ = wave_in_X¹)
+    @test relative(energy(eq, y), energy(other, z)) ≤ 200eps(T)
+    @test relative([jacobian_extrema(eq, y)...], [jacobian_extrema(other, z)...]) ≤
+          200eps(T)
+end
+
 @testset "one field period and the full torus, $T" for T in (Float32, Float64)
     shape = (x¹ = Dict((1, 0, false) => 0.5, (1, 2, false) => 0.1),
         x² = Dict((1, 0, true) => 0.6, (1, 2, true) => -0.1), λ = Dict((1, 2, true) => 0.1))
@@ -115,10 +128,14 @@ end
     four = NestedEquilibrium(
         Cylindrical(), (X¹ = b, X² = b, λ = b, μ = b), (; eq.spaces..., μ = S),
         eq.quadrature; model = WithPotential(), PROFILES...)
+    # For μ = 3 + ρ cosθ, the integral of μ²ρ/2 over the torus is (2π)² (9/4 + 1/16).
+    μ = linear(b, Dict((1, 0, false) => 1); offset = 3)
+    exact = 37 * Float64(π)^2 / 4
+    added = energy(four, unknowns(four, (; coefficients(eq, y)..., μ))) - energy(eq, y)
+    @test relative(added, exact) ≤ 1000eps()
     z = [y; wave(Float64, nunknowns(S), 1 // 5)]
     gradient(z) = ForwardDiff.gradient(z -> energy(four, z), z)
-    W, g = energy_and_force(four, z)
-    @test W > energy(eq, y)
+    g = last(energy_and_force(four, z))
     @test relative(g, gradient(z)) ≤ 1000eps()
     v = wave(Float64, length(z), 1 // 2)
     exact = ForwardDiff.derivative(t -> gradient(z + t * v), 0.0)
@@ -272,6 +289,23 @@ end
         ι = one, bases = (; all_fields(BASIS)..., λ = other))
 end
 
+@testset "the number type of the map, $T" for T in (Float32, Float64, BigFloat)
+    b = SplineFourierBasis(T[0, 1], 3, DoubleFourierBasis{T}(1, 1; nfp = 2))
+    given = (;
+        ι = one, bases = all_fields(b), spaces = all_fields(first(regular_space(b))),
+        quadrature = ToroidalQuadrature(T[0, 1], 4, 8, 5; nfp = 2))
+    @test make(; given...) isa NestedEquilibrium{T}
+    for S in (Float32, Float64, BigFloat), i in (1, 3)
+
+        map = maps(S)[i][2]
+        if S == T
+            @test make(; given..., map) isa NestedEquilibrium{T}
+        else
+            @test_throws r"^ArgumentError: the map has the number type" make(; given..., map)
+        end
+    end
+end
+
 @testset "field periods" begin
     quadrature(nfp, nζ = 5) = ToroidalQuadrature([0.0, 1.0], 4, 8, nζ; nfp)
     @test_throws r"^ArgumentError: the basis of X¹ does not repeat" make(;
@@ -312,7 +346,17 @@ end
             @test_throws r"^ArgumentError: the unknowns have the element type" f(Vector{S}(y))
         end
     end
-    @test coefficients(eq, ones(Int, length(y))) == coefficients(eq, ones(length(y)))
+end
+
+@testset "integer unknowns, $T" for T in (Float32, Float64, BigFloat)
+    size = T == BigFloat ? (; mmax = 1, points = (2, 6, 5)) : (;)
+    eq, y = shaped(T, Cylindrical(), 2; size...)
+    k, x = ones(Int, length(y)), ones(T, length(y))
+    @test all(c -> c isa Vector{T}, coefficients(eq, k))
+    @test coefficients(eq, k) == coefficients(eq, x)
+    @test energy(eq, k) isa T && first(energy_and_force(eq, k)) isa T
+    @test hessian_product(eq, y, k) isa Vector{T}
+    @test hessian_product(eq, y, k) == hessian_product(eq, y, x)
 end
 
 @testset "unknowns of another precision" begin

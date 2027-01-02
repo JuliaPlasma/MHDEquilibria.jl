@@ -19,6 +19,9 @@ w_{kj} = h_k\,\omega_j\,\frac{(2\pi)^2}{n_\theta n_\zeta} .
 The weight is that of the full torus: a step in ``\zeta`` is ``2\pi/(Nn_\zeta)``, and the ``N`` equal field periods
 give the factor ``N``, so ``N`` cancels.
 
+The rule integrates over ``r_0 \le \rho \le r_K``. The energy of the full domain needs ``r_0 = 0`` and ``r_K = 1``, and
+the constructor does not test these two ends.
+
 ## The radial direction
 
 **Proposition** (`prop:gauss` for a constant weight, proved). The Gauss–Legendre rule with ``n`` points integrates
@@ -89,4 +92,5 @@ The constructor tests the two hypotheses by their consequences. It compares the 
 ``\zeta`` of one function of each basis, whose coefficients have no symmetry, and the metric
 ``\mathbf t_i\cdot\mathbf t_j`` of the map at ``(q^1, q^2) = (1, \frac12)``, both at ``\zeta_b`` and at
 ``\zeta_b + a``. The tolerance is ``\sqrt\varepsilon``, relative to the largest value. This is a test at points and no
-proof.
+proof. The entries of the metric have different dimensions and one common tolerance, so in `Float32` the test can
+miss a difference for a torus whose size is far from 1.

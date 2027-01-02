@@ -31,9 +31,11 @@ Throws an `ArgumentError`
 - if none or both of `ι` and `current` are given;
 - if the names in `bases` or `spaces` are not those of the fields of the model, or if the first two fields of
   the model are not `X¹` and `X²` with their value and first derivatives;
-- if a basis or a space has another number type than the quadrature;
+- if a basis, a space or the map has another number type than the quadrature. A map without numbers of its own,
+  such as `Cylindrical()`, fits to every type;
 - if a profile is not finite at a radial quadrature point;
-- if a basis or the map does not repeat after one field period of the quadrature.
+- if the values of a basis or the metric of the map do not repeat after one field period of the quadrature, at
+  the points where the constructor compares them.
 
 Throws a `DimensionMismatch` if a basis and its space have different numbers of coefficients.
 """
@@ -74,6 +76,7 @@ function NestedEquilibrium(
             "the basis of $name has $(ndofs(b)) functions, and its space has $(ndofs(S)) " *
             "coefficients"))
     end
+    check_number_type(map, T)
     check_periods(map, bases, quadrature)
 
     ρ, _, ζ = nodes(quadrature)
@@ -94,6 +97,17 @@ function in_order(given::NamedTuple, like::NamedTuple{names}, what) where {names
     issetequal(keys(given), names) || throw(ArgumentError(
         "the $what have the names $(keys(given)), and the fields of the model are $names"))
     return NamedTuple{names}(given)
+end
+
+# A map has no common function for the number type of its data. At a point in `Float16`, the narrowest type,
+# the derivative has the type of the data, or `Float16` if the map has no numbers of its own.
+function check_number_type(map, ::Type{T}) where {T}
+    x = one(Float16)
+    S = eltype(CoordinateMaps.DF(map, CoordinateMaps.at(map, x), x, x / 2))
+    S === T || S === Float16 ||
+        throw(ArgumentError(
+            "the map has the number type $S, and the quadrature has $T"))
+    return nothing
 end
 
 # One field period of the quadrature stands for all of them only if the bases and the metric of the map
