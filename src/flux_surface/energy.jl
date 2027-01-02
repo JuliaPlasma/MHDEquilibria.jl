@@ -63,7 +63,8 @@ function NestedEquilibrium(
     names[1:min(2, end)] == (:X¹, :X²) && operators[1] == operators[2] == GEOMETRY ||
         throw(ArgumentError("the first two fields of the model are not X¹ and X² with the " *
                             "operators $GEOMETRY"))
-    bases, spaces = in_order(bases, names, "bases"), in_order(spaces, names, "spaces")
+    bases = in_order(bases, operators, "bases")
+    spaces = in_order(spaces, operators, "spaces")
     for name in names
         b, S = bases[name], spaces[name]
         eltype(b) === eltype(S) === T || throw(ArgumentError(
@@ -88,8 +89,8 @@ function NestedEquilibrium(
         model, map, data, tables, spaces, layout, quadrature, Φ, χ, p, I)
 end
 
-# The entries of `given` in the order of `names`.
-function in_order(given::NamedTuple, names, what)
+# The entries of `given` in the order of the fields of `like`.
+function in_order(given::NamedTuple, like::NamedTuple{names}, what) where {names}
     issetequal(keys(given), names) || throw(ArgumentError(
         "the $what have the names $(keys(given)), and the fields of the model are $names"))
     return NamedTuple{names}(given)
@@ -159,7 +160,7 @@ If the coefficients satisfy the conditions of the spaces, this inverts
 the unknowns of the nearest ones that do.
 """
 function unknowns(eq::NestedEquilibrium, c::NamedTuple)
-    ordered = in_order(c, keys(eq.spaces), "coefficients")
+    ordered = in_order(c, eq.spaces, "coefficients")
     return vcat(map((S, a) -> FunctionSpacesBase.coordinates(S, vec(a)),
         values(eq.spaces), values(ordered))...)
 end

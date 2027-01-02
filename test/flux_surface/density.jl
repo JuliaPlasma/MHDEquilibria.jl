@@ -7,7 +7,7 @@ const Z = 7 // 10
 function point(T, offset)
     SVector{10, T}(offset + 0.33, 0.5, -0.2, 0.1, 0.25, 0.3, 0.6, -0.15, 0.12, 0.22)
 end
-surface(T) = (; ρ = T(0.5), Φ′ = T(0.4), χ′ = T(0.35), p = T(0.7))
+surface(T) = (; ρ = T(0.55), Φ′ = T(0.4), χ′ = T(0.35), p = T(0.7))
 function ℓ(map, q)
     MHDEquilibria.density(IdealMHD(), q, map, CoordinateMaps.at(map, eltype(q)(Z)),
         surface(eltype(q)))

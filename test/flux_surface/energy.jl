@@ -365,6 +365,7 @@ end
     eq, y = shaped(Float64, Cylindrical(), 2)
     @test (@inferred energy(eq, y)) isa Float64
     @test (@inferred hessian_product(eq, y, y)) isa Vector{Float64}
+    @test (@inferred unknowns(eq, coefficients(eq, y))) isa Vector{Float64}
     Allowed = Tuple{Float64, Union{Nothing, Vector{Float64}}}
     @test only(Base.return_types(energy_and_force, typeof((eq, y)))) <: Allowed
 end
